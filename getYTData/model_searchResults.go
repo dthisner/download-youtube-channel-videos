@@ -34,3 +34,23 @@ type APIResponse struct {
 	Items         []SearchResult `json:"items"`
 	NextPageToken string         `json:"nextPageToken,omitempty"`
 }
+
+type VideoDetailsResponse struct {
+	Items []VideoDetailsItem `json:"items"`
+}
+
+type VideoDetailsItem struct {
+	ID             string              `json:"id"`
+	Snippet        VideoDetailsSnippet `json:"snippet"`
+	ContentDetails struct {
+		Duration string `json:"duration"`
+	} `json:"contentDetails"`
+}
+
+type VideoDetailsSnippet struct {
+	Title        string               `json:"title"`
+	Description  string               `json:"description"`
+	PublishedAt  string               `json:"publishedAt"`
+	ChannelTitle string               `json:"channelTitle"`
+	Thumbnails   map[string]Thumbnail `json:"thumbnails"`
+}

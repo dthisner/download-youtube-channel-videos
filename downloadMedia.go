@@ -53,7 +53,7 @@ func (d Download) Videos() {
 		printVideoTitle(video.Title)
 
 		d.checkSeasonFolderExist(video.Season)
-		generateEpisodeNfo(video)
+		// generateEpisodeNfo(video)
 
 		if !video.ImageSaved {
 			err = d.image(video)

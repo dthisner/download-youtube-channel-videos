@@ -12,8 +12,8 @@ import (
 )
 
 type App struct {
-	Download Download
-	YT       getYTData.YouTubeChannel
+	// Download Download
+	YT getYTData.YouTubeChannel
 }
 
 func main() {
@@ -39,19 +39,28 @@ func main() {
 	var video []models.Video
 
 	app := &App{
-		Download: Download{
-			JsonFilePath: jsonFilePath,
-			ShowName:     envVar.ChannelName,
-			SaveLoc:      envVar.SaveLoc,
-		},
+		// Download: Download{
+		// 	JsonFilePath: jsonFilePath,
+		// 	ShowName:     envVar.ChannelName,
+		// 	SaveLoc:      envVar.SaveLoc,
+		// },
 		YT: getYTData.YouTubeChannel{
 			EnvVar:              envVar,
 			JsonFilePath:        jsonFilePath,
 			CurrentVideoData:    video,
 			DownloadedVideoData: video,
+			UpdateOnly:          true,
 		},
 	}
 
-	app.YT.GetData()
-	app.Download.Videos()
+	// app.YT.GetData()
+	videos, err := app.YT.GetData()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	log.Printf("Processed %d videos", len(videos))
+	for _, video := range videos {
+		GenerateEpisodeNfo(video)
+	}
 }

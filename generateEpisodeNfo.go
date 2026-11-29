@@ -1,16 +1,16 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"text/template"
 
 	"download-youtube/models"
 )
 
 // generateEpisodeNfo created an .nfo file with all data based on the extracted data from youtube
-func generateEpisodeNfo(video models.Video) {
+func GenerateEpisodeNfo(video models.Video) {
 	// Template string
 	xmlTemplate := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <!--created on {{.CreationDate}} - tinyMediaManager {{.Version}}-->
@@ -86,7 +86,8 @@ func generateEpisodeNfo(video models.Video) {
 		UserNote:         "",
 	}
 
-	filename := fmt.Sprintf("%s.nfo", video.Filepath)
+	// Might need to change since we did not actually download the file
+	filename := filepath.Join("YouTube-Data", video.Filepath) + ".nfo"
 
 	if _, err := os.Stat(filename); err == nil {
 		log.Print("NFO file already exist, skipping")
@@ -99,6 +100,16 @@ func generateEpisodeNfo(video models.Video) {
 		log.Print("Error parsing template:", err)
 		return
 	}
+
+	// Debug
+	// wd, err := os.Getwd()
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
+
+	// log.Printf("Working directory: %s", wd)
+	// log.Printf("Video filepath: %s", video.Filepath)
+	// log.Printf("Absolute filepath: %s", filename)
 
 	file, err := os.Create(filename)
 	if err != nil {
