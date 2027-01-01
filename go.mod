@@ -1,6 +1,6 @@
 module download-youtube
 
-go 1.25
+go 1.25.0
 
 toolchain go1.25.3
 
@@ -15,5 +15,5 @@ require (
 	github.com/dop251/goja v0.0.0-20251008123653-cf18d89f3cf6 // indirect
 	github.com/go-sourcemap/sourcemap v2.1.4+incompatible // indirect
 	github.com/google/pprof v0.0.0-20251007162407-5df77e3f7d1d // indirect
-	golang.org/x/text v0.30.0 // indirect
+	golang.org/x/text v0.39.0 // indirect
 )
